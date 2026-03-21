@@ -36,7 +36,7 @@ private var content: some View{
             VStack(spacing:24){
                 //avatar+name
                 VStack{
-                    CircleImage(imageURL: character.imageURL, sizeWidth: 250, sizeHeight: 250)
+                    CircleImage(imageURL: character.image, sizeWidth: 250, sizeHeight: 250)
                         .overlay(
                             Circle()
                                 .stroke(Color(.separator), lineWidth: 3)
@@ -57,22 +57,22 @@ private var content: some View{
                 Divider()
                 
                 HStack(spacing: 4) {
-                    StatusCard(label: "Status", value: character.status)
-                    InfoCard(label: "Gender", value: character.gender)
-                    InfoCard(label: "Species", value: character.species)
+                    StatusCard(label: "Status", value: character.alive ? "Alive" : "Dead")
+                    InfoCard(label: "Gender", value: character.gender.rawValue.capitalized)
+                    InfoCard(label: "Species", value: character.species.rawValue.capitalized)
                 }
                 
                 VStack(alignment: .leading, spacing: 10) {
                     //Optional data
-                    DetailRow(label: "House", value: character.house.displaytext, icon: "house")
+                    DetailRow(label: "House", value: character.house.isEmpty ? "No data available" : character.house, icon: "house")
                     Divider()
-                    DetailRow(label: "Date of birth", value: character.dateOfBirth.displaytext, icon: "calendar")
+                    DetailRow(label: "Date of birth", value: character.dateOfBirth.isEmpty ? "No data available" : character.dateOfBirth, icon: "calendar")
                     Divider()
-                    DetailRow(label: "Patronus", value: character.patronus.displaytext, icon: "sparkles")
+                    DetailRow(label: "Patronus", value: character.patronus.isEmpty ? "No data available" : character.patronus, icon: "sparkles")
                     Divider()
-                    DetailRow(label: "Actor", value: character.actor.displaytext, icon: "movieclapper")
+                    DetailRow(label: "Actor", value: character.actor.isEmpty ? "No data available" : character.actor, icon: "movieclapper")
                     Divider()
-                    DetailRow(label: "Ancestry", value: character.ancestry.displaytext, icon: "person.3")
+                    DetailRow(label: "Ancestry", value: character.ancestry.isEmpty ? "No data available" : character.ancestry, icon: "person.3")
                 }
                 .padding()
                 .background(Color(.systemBackground))
@@ -165,15 +165,6 @@ struct InfoCard: View {
         }
         .frame(maxWidth: .infinity)
         .padding(.vertical, 10)
-    }
-}
-
-extension Optional where Wrapped==String{
-    var displaytext: String {
-        guard let value = self, !value.isEmpty else{
-            return "No data available"
-        }
-        return value
     }
 }
 

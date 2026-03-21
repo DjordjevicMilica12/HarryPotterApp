@@ -14,7 +14,7 @@ class CharacterDetailsViewModel:ObservableObject{
     
     @Published var errorMessage: String? = nil
     @Published var isLoading: Bool = false
-    @Published var character: CharacterDetails? = nil
+    @Published var character: Character? = nil
     
     private let repository=CharacterRepository()
     
